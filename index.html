@@ -1,33 +1,51 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#11131a"><meta name="description" content="FateFlow — 随机决策实验室"><title>FateFlow — 随机决策实验室</title><link rel="stylesheet" href="style.css">
-</head><body>
-<header class="topbar"><div class="topinner"><a class="wordmark" href="#top" aria-label="FateFlow 首页"><span class="brandmark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12h13l-6 8h13L17 34l3-11H8l12-17z" fill="currentColor"/><path d="M28 6v8m-4-4h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Fate<span class="accent">Flow.</span></span></a><span class="edition">v1.1.0</span><div class="header-actions"><button class="icon-btn" id="theme" aria-label="切换主题" title="切换主题">☀</button><button class="secondary header-share" id="share">分享清单</button></div></div></header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff9f7">
+<meta name="description" content="FateFlow 心动约会手账：一起吃什么、去哪儿、做点什么，把下一次见面的灵感交给小小的随机。">
+<title>FateFlow · 心动约会手账</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+<a class="wordmark" href="#top" aria-label="FateFlow 首页"><span class="brandmark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S5 24 5 14a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19Z" fill="currentColor"/><path d="m26 8 1-5m5 9 5-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>FateFlow<span class="brand-dot">.</span></span></a>
+<span class="edition">心动约会手账</span>
+<div class="header-actions"><button class="icon-btn" id="theme" aria-label="切换主题" title="切换主题">☾</button><button class="secondary header-share" id="share">分享约会清单</button></div>
+</div></header>
 <main class="container" id="top">
-<div class="hero"><div><p class="eyebrow"><span class="spark">✦</span> THE RANDOM DECISION LAB</p><h1>不必纠结，<span>让命运决定。</span></h1><p class="hero-copy">任何问题，多种玩法。你做选择，随机数负责惊喜。</p></div><div class="hero-stat"><span class="stat-number">08</span><span>种决策玩法</span><i></i><span class="stat-number">05</span><span>种随机数来源</span></div></div>
-<nav class="modes" id="modes" aria-label="决策玩法"></nav>
+<section class="hero" aria-labelledby="heroTitle">
+<div class="hero-copy-block"><p class="eyebrow"><span class="spark">♡</span> A LITTLE CHANCE, A LOVELY DATE</p><h1 id="heroTitle">下一次约会，<br><span>让心动来安排。</span></h1><p class="hero-copy">吃什么、去哪儿、做点什么？<br>把小小的纠结交给随机，把期待留给彼此。</p><div class="hero-tags"><span>两个人的灵感</span><span>一点点小惊喜</span><span>好多值得记住的日常</span></div></div>
+<div class="hero-art" aria-hidden="true"><div class="art-ring"></div><span class="floating-heart heart-one">♡</span><span class="floating-heart heart-two">✧</span><div class="date-note"><span class="note-tape"></span><p>今天的计划</p><strong>把时间留给<br>喜欢的人。</strong><div class="note-doodle"><svg viewBox="0 0 150 50"><path d="M5 39q30-40 48-15t28-8q12-29 24-4t-4 23q-11-8 4-23t38 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><span class="note-footer">YOU + ME <i>♡</i> A GOOD DAY</span></div><span class="art-caption">ordinary days, lovely memories.</span></div>
+</section>
+<section class="scenario-bar" aria-labelledby="scenarioTitle"><div class="scenario-heading"><span class="tiny-heart">♡</span><div><h2 id="scenarioTitle">这次，想怎样见面？</h2><p>选一份灵感，也可以写下你们自己的计划。</p></div></div><div id="scenarios" class="scenario-chips" aria-label="约会场景"></div></section>
+<div class="play-heading"><div><p class="micro">A PLAYFUL WAY TO DECIDE</p><h2>为这次约会，加一点随机</h2></div><span class="quiet-note">8 种玩法 · 同一份期待</span></div>
+<nav class="modes" id="modes" aria-label="约会玩法"></nav>
 <div class="workbench">
-<section class="workspace panel"><div class="section-head"><div><p class="micro">01 / EXPERIENCE</p><h2 id="modeTitle">幸运转盘</h2><p class="muted mode-info" id="modeInfo">转动指针，把答案交给命运。</p></div><span class="mode-label" id="modeBadge">WHEEL</span></div>
+<section class="workspace panel"><div class="section-head"><div><p class="micro">LET THE LITTLE MOMENT BEGIN</p><h2 id="modeTitle">心动转盘</h2><p class="muted mode-info" id="modeInfo">转一转，选出你们的下一段小美好。</p></div><span class="mode-label" id="modeBadge">WHEEL</span></div>
 <div class="stage" id="stage"><div class="stage-grid" aria-hidden="true"></div><div class="stage-content" id="stageContent"></div></div>
-<div class="primary-row"><button class="primary" id="draw">✦ 开始抽取</button><button class="icon-btn secondary" id="sound" title="切换音效" aria-label="切换音效">♪</button></div>
-<div id="status" class="status" aria-live="polite">准备就绪 · 权重相同则等概率抽取</div>
+<div class="primary-row"><button class="primary" id="draw">♡ 抽一个约会灵感</button><button class="icon-btn secondary" id="sound" title="切换音效" aria-label="切换音效">♪</button></div>
+<div id="status" class="status" aria-live="polite">准备好一起出发了吗？</div>
 <div class="outcome" id="outcome" hidden aria-live="polite"></div>
 </section>
-<section class="panel settings"><div class="section-head"><div><p class="micro">02 / YOUR OPTIONS</p><h2>候选清单 <span class="count" id="count">5</span></h2></div><button class="text-btn" id="presetsButton">预设清单 ▾</button></div>
+<section class="panel settings"><div class="section-head"><div><p class="micro">OUR LITTLE WISHLIST</p><h2>想和你一起 <span class="count" id="count">6</span></h2></div><button class="text-btn" id="presetsButton">更多灵感 ▾</button></div>
 <div class="presets" id="presets" hidden></div>
-<div class="table-head"><span>候选项</span><span>权重 / 概率</span></div><div id="items" class="items"></div>
-<form class="add-form" id="addForm"><input id="newItem" maxlength="80" placeholder="输入想尝试的选项…" aria-label="新增选项" required><button class="secondary" type="submit">＋ 添加</button></form>
-<div class="row-tools"><button class="text-btn" id="bulkButton">批量导入</button><button class="text-btn" id="shuffleButton">打乱</button><button class="text-btn" id="restoreButton">恢复所有</button></div>
-<div id="bulkPanel" class="bulk" hidden><label for="bulkText">一行一项（可用逗号分隔）</label><textarea id="bulkText" placeholder="选项 A&#10;选项 B"></textarea><div class="row-tools"><button class="secondary" id="bulkAppend">追加</button><button class="secondary" id="bulkReplace">替换</button><button class="text-btn" id="bulkCancel">取消</button></div></div>
+<div class="table-head"><span>约会灵感</span><span>偏爱程度 / 概率</span></div><div id="items" class="items"></div>
+<form class="add-form" id="addForm"><input id="newItem" maxlength="80" placeholder="还有什么想一起做的事？" aria-label="新增选项" required><button class="secondary" type="submit">＋ 添加</button></form>
+<div class="row-tools"><button class="text-btn" id="bulkButton">批量写下</button><button class="text-btn" id="shuffleButton">打乱顺序</button><button class="text-btn" id="restoreButton">恢复所有</button></div>
+<div id="bulkPanel" class="bulk" hidden><label for="bulkText">每行一个约会灵感（也可以用逗号分隔）</label><textarea id="bulkText" placeholder="一起看日落&#10;逛一家旧书店"></textarea><div class="row-tools"><button class="secondary" id="bulkAppend">追加</button><button class="secondary" id="bulkReplace">替换</button><button class="text-btn" id="bulkCancel">取消</button></div></div>
 <div class="separator"></div>
-<div class="rules"><label class="switch-line"><span><strong>抽中后排除</strong><small>避免重复，保留原清单可恢复</small></span><input type="checkbox" id="exclude"><span class="switch"></span></label>
-<div id="teamsConfig" hidden><label for="teamCount">分组数量</label><select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div></section>
+<div class="rules"><label class="switch-line"><span><strong>每次约会，都有新鲜感</strong><small>抽中后暂时排除，随时可以恢复</small></span><input type="checkbox" id="exclude" aria-label="抽中后排除"><span class="switch"></span></label>
+<div id="teamsConfig" hidden><label for="teamCount">约会小队数量</label><select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div><p class="list-footnote">♡ 偏爱程度就是抽取权重，由你们自己决定。</p>
+</section>
 </div>
 <div class="lower-grid">
-<section class="panel rngpanel"><div class="section-head"><div><p class="micro">03 / ENTROPY ENGINE</p><h2>随机数实验室</h2></div><span class="live-tag"><span></span> 随机源可切换</span></div><p class="muted">玩法决定如何呈现，随机源决定如何产生结果。两者独立。</p><div class="sources" id="sources"></div><div id="seedConfig" class="seedbox" hidden><label for="seed">可复现种子</label><div class="seed-row"><input id="seed" value="FateFlow" maxlength="128" aria-label="随机种子"><button class="secondary" id="seedReset">重置序列</button></div><p class="muted" id="seedCounter"></p></div><div class="rng-note" id="rngNote"></div></section>
-<section class="panel historypanel"><div class="section-head"><div><p class="micro">04 / DRAW LOG</p><h2>命运记录</h2></div><div class="small-actions"><button class="text-btn" id="export">导出</button><button class="text-btn" id="clearLog">清空</button></div></div><p class="muted">保存结果、随机源、原始抽样与参与权重。</p><div id="history" class="history"></div></section>
+<section class="panel historypanel"><div class="section-head"><div><p class="micro">LITTLE MOMENTS, LOVELY MEMORIES</p><h2>我们的约会小记</h2></div><div class="small-actions"><button class="text-btn" id="export">导出</button><button class="text-btn" id="clearLog">清空</button></div></div><p class="muted">记下这次的灵感，下次见面时再翻一翻。</p><div id="history" class="history"></div></section>
+<details class="panel rngpanel"><summary class="engine-summary"><span class="engine-icon">✧</span><span><strong>抽取偏好</strong><small id="randomSummary">系统安全随机</small></span><span class="detail-chevron" aria-hidden="true">⌄</span></summary><div class="engine-body"><p class="muted">想要可复现的惊喜？在这里切换随机方式。</p><div class="sources" id="sources"></div><div id="seedConfig" class="seedbox" hidden><label for="seed">你们的约会暗号</label><div class="seed-row"><input id="seed" value="Our lovely date" maxlength="128" aria-label="随机种子"><button class="secondary" id="seedReset">重置序列</button></div><p class="muted" id="seedCounter"></p></div><div class="rng-note" id="rngNote"></div></div></details>
 </div>
-<footer><span>FateFlow. — Make room for chance.</span><span>清单和抽取记录仅保存在本机 · 分享链接会包含候选内容 · 网络信标需联网</span><span>v1.1.0</span></footer>
+<div class="closing-note"><span>♡</span><p>不必每一次都特别，<em>一起就很好。</em></p></div>
+<footer><span>FateFlow. · 为每一次见面留一点惊喜</span><span>清单与记录保存在本机 · 分享链接包含清单内容</span><span>v1.2.0</span></footer>
 </main><div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js"></script>
+</body></html>
