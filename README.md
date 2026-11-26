@@ -1,44 +1,185 @@
-# FateFlow
+# FateFlow · 随机决策实验室
 
-A local-first random decision lab. **v1.1.0**.
+**当前版本：v1.1.0**
 
-Original implementation in plain HTML, CSS and ES modules. No runtime dependencies. No analytics or user accounts.
+不必纠结，让命运决定。FateFlow 是一个以本地存储为主的随机选择工具，可用于日常选择、抽签和随机分组。项目使用原生 HTML、CSS 与 JavaScript ES 模块实现，无运行时第三方依赖，无账号系统和统计追踪。
 
-## Run locally
+## 在线体验与测试界面
 
-Serve the project root using any HTTP static server. Open `index.html` in the browser through that server (ES modules require HTTP/S). Example:
+**[点击打开在线演示](https://8cbca403.github.io/FateFlow/)**，无需安装即可操作。
+
+在线演示与仓库中的 `index.html` 使用同一套代码，通过 GitHub Pages 部署。旧版入口：[v1.0.0 随机转盘](https://8cbca403.github.io/FateFlow/legacy/v1.0.0/)。
+
+| 界面区域 | 可以做什么 |
+| --- | --- |
+| 玩法体验 | 切换八种玩法、开始抽取、查看结果、复制结果和开启音效 |
+| 候选清单 | 添加或编辑选项、修改权重、批量导入、使用预设和设置抽中后排除 |
+| 随机数实验室 | 切换随机数来源，设置可复现种子并重置序列 |
+| 命运记录 | 查看结果、参与选项、原始随机数和来源信息，导出 JSON 或清空记录 |
+
+首次打开时，默认使用 `1、2、3` 三个通用选项和系统安全随机源。可直接点击「开始抽取」，再尝试切换玩法或编辑清单。
+
+## 界面截图
+
+以下均为项目实际运行截图，只使用通用示例，不包含真实个人清单。
+
+### 桌面端 · 幸运转盘
+
+![FateFlow 桌面端幸运转盘与候选清单](docs/screenshots/desktop.jpg)
+
+### 桌面端 · 随机分组结果
+
+使用 `A–H` 八个示例选项，随机分为两组。
+
+![FateFlow 随机分组结果与本地抽取记录](docs/screenshots/teams.jpg)
+
+### 移动端 · 浅色主题
+
+390 × 844 视口下的首屏截图；向下滚动可继续操作候选清单、随机源和记录。
+
+<img src="docs/screenshots/mobile.jpg" alt="FateFlow 移动端浅色主题界面" width="390">
+
+## 功能介绍
+
+### 八种决策玩法
+
+| 玩法 | 规则 |
+| --- | --- |
+| 幸运转盘 | 按权重抽取，扇区大小对应中奖概率 |
+| 极速滚动 | 候选项滚动展示，最终显示按权重抽取的结果 |
+| 命运抽卡 | 点击卡牌或开始按钮，揭晓按权重抽取的结果 |
+| 多面骰子 | 将总权重作为面数，按点数所在的权重区间确定结果 |
+| 硬币正反 | 使用前两个有效选项，固定各 50%，忽略权重 |
+| 惊喜盲盒 | 点击盲盒或开始按钮，揭晓按权重抽取的结果 |
+| 瞬间抉择 | 直接显示按权重抽取的结果 |
+| 随机分组 | 忽略权重，洗牌后均衡分组，各组人数最多相差 1 |
+
+### 五种随机数来源
+
+| 来源 | 说明 |
+| --- | --- |
+| 系统安全随机 | 使用 Web Crypto 的 `crypto.getRandomValues()`，默认推荐 |
+| 快速伪随机 | 使用浏览器内置的 `Math.random()`，用于日常娱乐 |
+| 可复现种子 | 使用 FNV-1a 与 Mulberry32；种子、序号和配置相同即可复现 |
+| 混合随机 | 将 Web Crypto 与 Math.random 生成的数值异或，供组合实验使用 |
+| 全球随机信标 | 读取 drand quicknet 公共信标，需要联网 |
+
+整数区间映射使用拒绝采样；按权重抽取使用整数票号；随机分组使用 Fisher–Yates 洗牌。
+
+### 清单与使用体验
+
+- 支持最多 100 个选项，每项权重为 1–100 的整数。
+- 支持预设清单、批量导入、打乱，以及抽中后排除和恢复。
+- 支持深色 / 浅色主题、可选合成音效与移动端布局。
+- 清单、设置和最近记录保存在当前浏览器本地；记录包含原始 uint32 样本与随机源信息，可导出为 JSON。
+- 支持通过链接分享候选清单，接收者可读取链接中的清单内容。
+
+## 本地运行
+
+项目无需安装前端依赖，也无需构建。在项目根目录启动任意 HTTP 静态文件服务器即可。以 Python 3 为例：
 
 ```sh
-python3 -m http.server 8080
+git clone https://github.com/8CBCA403/FateFlow.git
+cd FateFlow
+python -m http.server 8080
 ```
 
-## Features
+如果系统使用 `python3` 命令，请将最后一行改为 `python3 -m http.server 8080`。
 
-- Eight modes: weighted wheel, reel, cards, N-sided ticket dice, fair two-choice coin, mystery boxes, instant pick, and balanced groups.
-- Five randomness sources: Web Crypto, Math.random, reproducible FNV-1a/Mulberry32 seeded sequences, Crypto XOR Math, and drand quicknet.
-- Integer rejection sampling; weighted tickets; Fisher–Yates shuffle.
-- Editable options and integer weights (1–100), up to 100 entries, presets and batch entry, optional exclusion after a draw and restoration.
-- Local storage, dark/light theme, optional synthesized sound, local history with original uint32 values, source metadata and JSON export. Share lists through URL fragments.
-- Network beacon requests are made only when drand is selected. The current release does not verify BLS signatures. It derives its sequence from the already-public beacon value plus a local counter, so do not use it for high-stakes randomness. Failures are explicit and no other source is substituted.
-- For sharing, the list is contained in the URL fragment. Anyone receiving that link can read its contents.
+然后打开 **[本地测试界面](http://localhost:8080/)**。旧版入口为 [本地 v1.0.0 界面](http://localhost:8080/legacy/v1.0.0/)。
 
-## Inspiration (feature research only; original implementation)
+请通过 HTTP / HTTPS 访问页面；直接双击 HTML 文件可能因 ES 模块限制而无法正常运行。本地地址仅在你自己的电脑启动服务后可用。
 
-- https://github.com/DevRuibin/pickly — shared list and multi-mode picker
-- https://github.com/Iurika-N-T-R/RandomFlows — custom list decision making
-- https://github.com/vitorhugo-dotnet/the_universe_decides — external randomness concept
-- https://docs.drand.love/developer/http-api/ — public randomness endpoints
-- https://www.w3.org/TR/webcrypto-2/ — system random API
+## 文件结构
 
-## Versioning
+```text
+FateFlow/
+├── index.html                 # 当前版本页面入口与界面结构
+├── style.css                  # 主题、组件、动画与响应式样式
+├── app.js                     # 玩法交互、随机源适配、清单、分享与本地记录
+├── random.js                  # 随机数工具、拒绝采样、加权抽取、洗牌与分组
+├── package.json               # 项目版本、ES 模块设置与测试命令
+├── tests/
+│   └── random.test.mjs         # 随机算法单元测试
+├── docs/
+│   └── screenshots/
+│       ├── desktop.jpg        # 桌面端转盘截图
+│       ├── teams.jpg          # 桌面端分组结果截图
+│       └── mobile.jpg         # 移动端浅色主题截图
+├── legacy/
+│   └── v1.0.0/
+│       └── index.html         # 保留的旧版独立随机转盘
+├── .gitignore                 # 排除本地配置、依赖与日志等文件
+├── .nojekyll                  # GitHub Pages 按静态文件发布
+├── CHANGELOG.md               # 版本变更记录
+└── README.md                  # 项目介绍、使用方法与测试说明
+```
 
-- v1.0.0: initial standalone random wheel, with generic sample options.
-- v1.1.0: general-purpose toolkit with eight modes and five random sources.
+## 测试方法
 
-## Privacy
+### 自动化单元测试
 
-Default examples contain only generic options. Candidate lists and history stay in browser storage. The drand request fetches a public random beacon and sends no candidate list. Sharing a list intentionally embeds the candidate values in a URL fragment; review it before sharing.
+需要 **Node.js 18 或更高版本**，无需先执行 `npm install`。
 
-## Test
+```sh
+npm test
+```
 
-`npm test` (Node.js 18+).
+也可以直接运行：
+
+```sh
+node --test tests/random.test.mjs
+```
+
+现有 5 项测试覆盖：
+
+1. 相同种子的随机序列可复现。
+2. 拒绝采样会丢弃导致区间偏差的尾部样本。
+3. 加权抽取的票号区间边界正确。
+4. 固定种子下的多次加权抽样频率接近设定比例。
+5. 洗牌保留全部元素，分组人数最多相差 1。
+
+### 浏览器界面测试
+
+打开在线演示或本地测试界面，可按以下步骤检查：
+
+| 检查项 | 操作与预期结果 |
+| --- | --- |
+| 默认抽取 | 使用默认 `1、2、3` 清单抽取，结果应属于该清单，并产生一条记录 |
+| 玩法切换 | 逐一切换八种玩法并执行抽取或分组，应显示相应结果 |
+| 加权清单 | 修改某项权重，概率显示应更新；硬币和分组模式按各自规则忽略权重 |
+| 排除与恢复 | 开启「抽中后排除」，抽取后该项应暂时排除；点击「恢复所有」可还原 |
+| 可复现种子 | 选择种子随机源，固定清单与种子；重置序列后，首次抽取应与此前首次结果一致 |
+| 随机分组 | 使用分组预设并选择组数，结果应包含全部选项，各组人数最多相差 1 |
+| 本地保存 | 修改清单后刷新页面，清单与记录应保留；清空记录后记录区应为空 |
+| 主题与移动端 | 切换深浅主题，在窄屏下检查布局与操作按钮 |
+| 分享清单 | 用通用选项生成分享链接，在另一个浏览器环境打开，应加载相应清单 |
+
+本次文档更新已实测：5 项算法单元测试通过；使用系统安全随机源完成八种玩法的界面抽取检查；检查了 390 × 844 移动端布局并保存截图。上表也列出了可继续执行的手动回归步骤，不代表所有组合都已有自动化界面测试。
+
+## 隐私与随机源说明
+
+- 仓库内的默认清单与截图只使用通用示例，不包含真实个人资料。
+- 候选清单、设置和抽取记录保存在浏览器本地，项目没有用于上传这些数据的业务后端。
+- 只有选择 drand 时才会请求外部随机信标服务，请求不包含候选清单。该服务仍会接收到建立网络连接所需的信息，例如 IP 地址。
+- 分享链接会将候选项写入 URL 的 `#list=` 片段，任何拿到链接的人都可读取；分享前请检查清单内容。
+- 导出的 JSON 记录包含参与清单、结果与来源信息，分享导出文件前也应检查内容。
+- 当前 drand 实现不验证 BLS 签名，并根据已公开的信标值与本地计数器派生序列，不适合高风险随机决策。连接失败会明确报错，不会静默切换到其他随机源。
+- Math.random、可复现种子和混合随机各有适用限制；混合随机不代表比 Web Crypto 更安全。
+
+## 版本记录
+
+- **v1.1.0**：八种决策玩法、五种随机源、加权抽取、随机分组、本地记录、分享与主题切换。
+- **v1.0.0**：独立随机转盘、通用示例选项、添加 / 删除候选项和本地历史记录。
+
+详细内容见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 灵感与参考
+
+以下项目用于功能调研，当前项目为原生实现：
+
+- [pickly](https://github.com/DevRuibin/pickly)：分享清单与多模式抽取。
+- [RandomFlows](https://github.com/Iurika-N-T-R/RandomFlows)：自定义清单决策。
+- [the_universe_decides](https://github.com/vitorhugo-dotnet/the_universe_decides)：外部随机源的使用思路。
+- [drand HTTP API 文档](https://docs.drand.love/developer/http-api/)：公共随机信标接口。
+- [Web Cryptography API](https://www.w3.org/TR/webcrypto-2/)：浏览器安全随机数接口。
