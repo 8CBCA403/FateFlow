@@ -1,0 +1,1 @@
+{"name":"fateflow","type":"module","version":"1.1.0","private":true,"scripts":{"test":"node --test tests/*.test.mjs"}}

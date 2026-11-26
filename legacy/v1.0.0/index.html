@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcf9f5"><title>FateFlow · v1.0.0</title>
+<style>
+:root{font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#392d35;background:#fcf9f5;--pink:#ad4163;--line:#e7dedb;--muted:#857780}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #ac4163;outline-offset:3px}.shell{width:min(1080px,100%);margin:auto;padding:26px 24px 44px}.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#7d6570}.brand{display:flex;align-items:center;gap:9px;font-weight:750}.brand-icon{background:#f4dce2;color:var(--pink);width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:18px}.pill{border:1px solid #ebdee0;border-radius:100px;padding:7px 12px;background:#fff9fa;color:#a04b68}.intro{padding:35px 0 27px;text-align:center}.kicker{font-weight:700;letter-spacing:.18em;font-size:12px;color:#ad4163}.intro h1{font-size:clamp(36px,6vw,53px);letter-spacing:-.05em;line-height:1.13;margin:12px 0 10px;font-weight:850}.intro h1 span{color:var(--pink)}.intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.7}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}.panel{background:#fffefd;border:1px solid var(--line);border-radius:27px;padding:24px;box-shadow:0 10px 35px rgba(77,48,55,.035)}.game{display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}.game-head{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--muted);font-size:13px}.wheel-frame{position:relative;width:min(100%,390px);aspect-ratio:1;margin:22px 0 18px;display:grid;place-items:center}.wheel-frame:before{content:"";position:absolute;inset:3px;border:1px dashed #e1bcc8;border-radius:50%}.wheel-frame:after{content:"";position:absolute;inset:13px;border:7px solid #fff;box-shadow:0 5px 24px #4e2b3c20;border-radius:50%;pointer-events:none}.wheel{width:calc(100% - 35px);height:calc(100% - 35px);border-radius:50%;transform:rotate(0deg);will-change:transform;overflow:hidden;display:block}.pointer{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:30px;height:40px;filter:drop-shadow(0 4px 2px #6d294d35)}.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdfb;border:5px solid white;border-radius:50%;box-shadow:0 5px 14px #44253730;width:65px;height:65px;display:grid;place-items:center;font-size:26px;color:var(--pink);z-index:2}.spin{border:none;background:#ad4163;color:#fff;width:min(100%,340px);border-radius:16px;padding:16px 20px;font-weight:750;font-size:19px;box-shadow:0 5px 0 #84324e;transition:transform .15s,background .15s}.spin:hover{background:#bd4d70}.spin:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #84324e}.hint{font-size:13px;color:var(--muted);margin:15px 0 0}.result{width:100%;margin-top:21px;background:#fbf0f4;border:1px solid #f0d9e1;border-radius:19px;padding:18px;display:none;text-align:center}.result.show{display:block;animation:pop .35s ease-out}.result .eyebrow{font-size:12px;font-weight:750;color:#ae4d6e;letter-spacing:.13em}.result h2{margin:7px 0;color:#8b3553;font-size:26px}.result p{margin:0;font-size:14px;color:#7e6670}.side h2{margin:1px 0 8px;font-size:22px;letter-spacing:-.04em}.side-header{display:flex;align-items:center;justify-content:space-between;gap:5px}.side .sub{color:var(--muted);font-size:14px;margin:0 0 18px}.reset{background:none;border:0;color:#a15e75;padding:6px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px}.options{display:grid;gap:9px}.option{border:1px solid #eee6e5;border-radius:15px;display:flex;gap:11px;padding:12px;align-items:center;background:white;min-height:64px}.option .symbol{display:grid;place-items:center;font-size:22px;width:43px;height:43px;border-radius:13px;flex-shrink:0}.desc{flex:1;min-width:0}.desc strong{display:block;font-size:15px;word-break:break-word}.desc small{display:block;font-size:13px;color:#867780;margin-top:4px;word-break:break-word}.remove{font-size:20px;border:0;background:transparent;color:#b29ca6;padding:5px;border-radius:8px;line-height:1}.remove:hover{color:#aa4163;background:#faedf1}.add{display:flex;gap:8px;margin-top:15px}.add input{padding:12px 11px;border:1px solid #e8dce1;border-radius:12px;min-width:0;flex:1;background:#fffcfd;font-size:14px;color:#392d35}.add button{border:none;border-radius:12px;padding:10px 14px;background:#f4e3e9;color:#954467;font-weight:750;flex-shrink:0;font-size:14px}.foot{text-align:center;font-size:13px;color:#99868f;padding-top:28px}.history{margin-top:16px;padding-top:16px;border-top:1px solid #efe5e7}.history-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#83747c}.history-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.tag{font-size:12px;padding:6px 9px;background:#f9f1f4;border-radius:100px;color:#93667a}.confetti{position:absolute;top:0;pointer-events:none;z-index:5;animation:fall 1.35s ease-in forwards}@keyframes fall{to{transform:translate(var(--x),430px) rotate(650deg);opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@media(max-width:740px){.shell{padding:18px 15px 30px}.intro{padding:30px 0 21px}.layout{grid-template-columns:1fr;gap:13px}.panel{padding:19px;border-radius:22px}.wheel-frame{width:min(100%,355px);margin:17px 0}.intro p{font-size:15px}.top{font-size:13px}.foot{padding-top:20px}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head><body><main class="shell">
+<header class="top"><div class="brand"><span class="brand-icon">♡</span> FateFlow</div><span class="pill">v1.0.0 · RANDOM PICKER</span></header>
+<section class="intro"><div class="kicker">LET FATE DECIDE</div><h1>今天<span>选什么？</span></h1><p>不用纠结，把选择交给运气。</p></section>
+<div class="layout">
+<section class="panel game" id="game"><div class="game-head"><span>✳ 随机大转盘</span><span id="count">每个选项等概率</span></div>
+<div class="wheel-frame">
+<svg class="wheel" viewBox="0 0 400 400" id="wheel" aria-label="随机选项转盘"></svg>
+<svg class="pointer" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38 2 10Q-1 2 7 2H23Q31 2 28 10Z" fill="#963657" stroke="white" stroke-width="2"/></svg>
+<div class="hub" aria-hidden="true">♥</div></div>
+<button class="spin" id="spin">开始抽奖</button><p class="hint" id="hint">随机抽取一个选项。</p>
+<div class="result" id="result" aria-live="polite"><div class="eyebrow">本次抽取结果</div><h2 id="winner"></h2><p id="winnerDesc"></p></div>
+</section>
+<section class="panel side"><div class="side-header"><h2>候选清单</h2><button class="reset" id="reset">恢复初始选项</button></div><p class="sub">添加候选项，剩下的交给转盘。</p><div class="options" id="options"></div>
+<form class="add" id="addForm"><input id="newOption" placeholder="输入新选项" maxlength="30" aria-label="新增选项" required><button id="addBtn" type="submit">＋ 添加</button></form>
+<div class="history" id="history" hidden><div class="history-head"><span>最近抽取记录</span><button class="reset" id="clearHistory">清空</button></div><div class="history-list" id="historyList"></div></div>
+</section></div>
+<footer class="foot">FateFlow. — Make room for chance.</footer>
+</main>
+<script>
+const initial=[
+{name:"1",detail:"预设选项",emoji:"✦",color:"#cee9da"},
+{name:"2",detail:"预设选项",emoji:"◆",color:"#f8d4e0"},
+{name:"3",detail:"预设选项",emoji:"●",color:"#f9dfb9"}
+];
+const colors=["#cce6ef","#f4c9da","#e0d6f2","#f7dfb9","#c7e5d5","#f5c2b5"];
+const read=(key,fallback)=>{try{let v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch{return fallback}};
+let opts=read("fateflow-v1-public-options",initial.map(x=>({...x}))).filter(x=>x&&typeof x.name==="string"&&x.name),history=read("fateflow-v1-public-history",[]);
+if(!opts.length)opts=initial.map(x=>({...x}));
+let rotation=0,busy=false;
+const $=id=>document.getElementById(id),wheel=$("wheel"),spin=$("spin"),ns="http://www.w3.org/2000/svg";
+function save(){try{localStorage.setItem("fateflow-v1-public-options",JSON.stringify(opts));localStorage.setItem("fateflow-v1-public-history",JSON.stringify(history));}catch{}}
+function svg(tag,attrs={},txt=""){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);if(txt)e.textContent=txt;return e}
+function point(deg,r){let a=(deg-90)*Math.PI/180;return [200+r*Math.cos(a),200+r*Math.sin(a)]}
+function draw(){
+wheel.replaceChildren();const step=360/opts.length;
+opts.forEach((o,i)=>{let a=i*step,b=(i+1)*step,mid=(a+b)/2;
+if(opts.length===1){wheel.append(svg("circle",{cx:200,cy:200,r:199,fill:o.color,stroke:"#fff","stroke-width":3}));}
+else{let p=point(a,199),q=point(b,199);
+wheel.append(svg("path",{d:"M200 200 L"+p.join(" ")+" A199 199 0 "+(step>180?1:0)+" 1 "+q.join(" ")+" Z",fill:o.color,stroke:"#fff","stroke-width":3}));}
+let [x,y]=point(mid,127),g=svg("g",{transform:"translate("+x+" "+y+") rotate("+mid+")",fill:"#513b46","text-anchor":"middle"});
+let name=o.name.length>11?o.name.slice(0,10)+"…":o.name;
+g.append(svg("text",{x:0,y:-7,"font-size":opts.length>8?20:27},o.emoji));
+g.append(svg("text",{x:0,y:17,"font-size":opts.length>8?12:17,"font-weight":750},name));wheel.append(g);
+});$("count").textContent=opts.length+" 个选项 · 等概率";
+}
+function render(){
+draw();const list=$("options");list.replaceChildren();
+opts.forEach((o,i)=>{let row=document.createElement("div");row.className="option";
+let symbol=document.createElement("div");symbol.className="symbol";symbol.style.background=o.color;symbol.textContent=o.emoji;
+let desc=document.createElement("div");desc.className="desc";let name=document.createElement("strong"),sub=document.createElement("small");name.textContent=o.name;sub.textContent=o.detail;desc.append(name,sub);
+let del=document.createElement("button");del.type="button";del.className="remove";del.textContent="×";del.title="移除 "+o.name;del.setAttribute("aria-label",del.title);del.disabled=busy||opts.length<=1;del.onclick=()=>{if(!busy&&opts.length>1){opts.splice(i,1);changed()}};
+row.append(symbol,desc,del);list.append(row);});
+$("reset").disabled=busy;$("newOption").disabled=busy;$("addBtn").disabled=busy||opts.length>=12;spin.disabled=busy;
+$("history").hidden=!history.length;$("historyList").replaceChildren();
+history.slice(0,5).forEach(item=>{let t=document.createElement("span");t.className="tag";t.textContent=item;$("historyList").append(t)});
+}
+function changed(){rotation=0;wheel.style.transition="none";wheel.style.transform="rotate(0deg)";$("result").classList.remove("show");$("hint").textContent="随机抽取一个选项。";save();render()}
+$("addForm").addEventListener("submit",e=>{e.preventDefault();if(busy||opts.length>=12)return;let value=$("newOption").value.trim();if(!value)return;if(opts.some(o=>o.name===value)){$("hint").textContent="这个选项已经在清单里啦！";return;}opts.push({name:value,detail:"自定义选项",emoji:"✨",color:colors[opts.length%colors.length]});$("newOption").value="";changed()});
+$("reset").onclick=()=>{if(busy)return;opts=initial.map(x=>({...x}));changed()};
+$("clearHistory").onclick=()=>{history=[];save();render()};
+function celebrate(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let i=0;i<35;i++){let e=document.createElement("i");e.className="confetti";e.style.left=(Math.random()*100)+"%";e.style.width=(5+Math.random()*5)+"px";e.style.height=(5+Math.random()*8)+"px";e.style.background=colors[i%colors.length];e.style.setProperty("--x",(Math.random()*180-90)+"px");e.style.animationDelay=(Math.random()*.25)+"s";$("game").append(e);setTimeout(()=>e.remove(),1800)}}
+spin.onclick=()=>{if(busy||!opts.length)return;busy=true;render();$("result").classList.remove("show");$("hint").textContent="命运正在做决定…";spin.textContent="正在抽奖…";
+const n=opts.length,i=Math.floor(Math.random()*n),step=360/n,mid=(i+.5)*step;
+const target=(360-mid)%360;let remain=(target-((rotation%360+360)%360)+360)%360;
+rotation+=360*5+remain;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,duration=reduce?80:3600;
+wheel.style.transition="transform "+duration+"ms cubic-bezier(.12,.75,.16,1)";wheel.style.transform="rotate("+rotation+"deg)";
+setTimeout(()=>{const winner=opts[i];$("winner").textContent=winner.emoji+" "+winner.name;$("winnerDesc").textContent=winner.detail;$("result").classList.add("show");$("hint").textContent="抽中啦！要是不满意，可以再抽一次。";history.unshift(winner.emoji+" "+winner.name);history=history.slice(0,5);save();busy=false;spin.textContent="再抽一次";render();celebrate();},duration+40);
+};
+render();
+</script></body></html>

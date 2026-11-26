@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#11131a"><meta name="description" content="FateFlow — 随机决策实验室"><title>FateFlow — 随机决策实验室</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="topbar"><div class="topinner"><a class="wordmark" href="#top" aria-label="FateFlow 首页"><span class="brandmark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12h13l-6 8h13L17 34l3-11H8l12-17z" fill="currentColor"/><path d="M28 6v8m-4-4h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Fate<span class="accent">Flow.</span></span></a><span class="edition">v1.1.0</span><div class="header-actions"><button class="icon-btn" id="theme" aria-label="切换主题" title="切换主题">☀</button><button class="secondary header-share" id="share">分享清单</button></div></div></header>
+<main class="container" id="top">
+<div class="hero"><div><p class="eyebrow"><span class="spark">✦</span> THE RANDOM DECISION LAB</p><h1>不必纠结，<span>让命运决定。</span></h1><p class="hero-copy">任何问题，多种玩法。你做选择，随机数负责惊喜。</p></div><div class="hero-stat"><span class="stat-number">08</span><span>种决策玩法</span><i></i><span class="stat-number">05</span><span>种随机数来源</span></div></div>
+<nav class="modes" id="modes" aria-label="决策玩法"></nav>
+<div class="workbench">
+<section class="workspace panel"><div class="section-head"><div><p class="micro">01 / EXPERIENCE</p><h2 id="modeTitle">幸运转盘</h2><p class="muted mode-info" id="modeInfo">转动指针，把答案交给命运。</p></div><span class="mode-label" id="modeBadge">WHEEL</span></div>
+<div class="stage" id="stage"><div class="stage-grid" aria-hidden="true"></div><div class="stage-content" id="stageContent"></div></div>
+<div class="primary-row"><button class="primary" id="draw">✦ 开始抽取</button><button class="icon-btn secondary" id="sound" title="切换音效" aria-label="切换音效">♪</button></div>
+<div id="status" class="status" aria-live="polite">准备就绪 · 权重相同则等概率抽取</div>
+<div class="outcome" id="outcome" hidden aria-live="polite"></div>
+</section>
+<section class="panel settings"><div class="section-head"><div><p class="micro">02 / YOUR OPTIONS</p><h2>候选清单 <span class="count" id="count">5</span></h2></div><button class="text-btn" id="presetsButton">预设清单 ▾</button></div>
+<div class="presets" id="presets" hidden></div>
+<div class="table-head"><span>候选项</span><span>权重 / 概率</span></div><div id="items" class="items"></div>
+<form class="add-form" id="addForm"><input id="newItem" maxlength="80" placeholder="输入想尝试的选项…" aria-label="新增选项" required><button class="secondary" type="submit">＋ 添加</button></form>
+<div class="row-tools"><button class="text-btn" id="bulkButton">批量导入</button><button class="text-btn" id="shuffleButton">打乱</button><button class="text-btn" id="restoreButton">恢复所有</button></div>
+<div id="bulkPanel" class="bulk" hidden><label for="bulkText">一行一项（可用逗号分隔）</label><textarea id="bulkText" placeholder="选项 A&#10;选项 B"></textarea><div class="row-tools"><button class="secondary" id="bulkAppend">追加</button><button class="secondary" id="bulkReplace">替换</button><button class="text-btn" id="bulkCancel">取消</button></div></div>
+<div class="separator"></div>
+<div class="rules"><label class="switch-line"><span><strong>抽中后排除</strong><small>避免重复，保留原清单可恢复</small></span><input type="checkbox" id="exclude"><span class="switch"></span></label>
+<div id="teamsConfig" hidden><label for="teamCount">分组数量</label><select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div></section>
+</div>
+<div class="lower-grid">
+<section class="panel rngpanel"><div class="section-head"><div><p class="micro">03 / ENTROPY ENGINE</p><h2>随机数实验室</h2></div><span class="live-tag"><span></span> 随机源可切换</span></div><p class="muted">玩法决定如何呈现，随机源决定如何产生结果。两者独立。</p><div class="sources" id="sources"></div><div id="seedConfig" class="seedbox" hidden><label for="seed">可复现种子</label><div class="seed-row"><input id="seed" value="FateFlow" maxlength="128" aria-label="随机种子"><button class="secondary" id="seedReset">重置序列</button></div><p class="muted" id="seedCounter"></p></div><div class="rng-note" id="rngNote"></div></section>
+<section class="panel historypanel"><div class="section-head"><div><p class="micro">04 / DRAW LOG</p><h2>命运记录</h2></div><div class="small-actions"><button class="text-btn" id="export">导出</button><button class="text-btn" id="clearLog">清空</button></div></div><p class="muted">保存结果、随机源、原始抽样与参与权重。</p><div id="history" class="history"></div></section>
+</div>
+<footer><span>FateFlow. — Make room for chance.</span><span>清单和抽取记录仅保存在本机 · 分享链接会包含候选内容 · 网络信标需联网</span><span>v1.1.0</span></footer>
+</main><div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script></body></html>
